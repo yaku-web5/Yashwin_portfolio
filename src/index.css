@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-zinc-200 antialiased;
+    font-family: Helvetica, Arial, sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    @apply bg-violet-400/40 text-white;
+  }
+}
+
+@layer utilities {
+  .font-display,
+  .font-mono2 {
+    font-family: Helvetica, Arial, sans-serif;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-white via-violet-200 to-fuchsia-300 bg-clip-text text-transparent;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-violet-300/[0.12] bg-white/[0.035] backdrop-blur-sm;
+  }
+
+  .glow-hover {
+    @apply transition-all duration-300 hover:border-violet-400/50 hover:bg-violet-400/[0.06] hover:shadow-[0_0_42px_-12px_rgba(192,132,252,0.6)];
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(192, 132, 252, 0.85);
+  }
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 3px rgba(192, 132, 252, 0.35);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
